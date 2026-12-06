@@ -33,6 +33,8 @@ jobs:
         run: cargo build -p tandem-cli
 
       - name: Tests
+        env:
+          TANDEM_CLI: ${{ github.workspace }}/target/debug/tandem.exe
         run: cargo test --workspace
 
       - name: Release build
