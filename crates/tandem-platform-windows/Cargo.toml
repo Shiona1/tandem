@@ -1,0 +1,18 @@
+[package]
+name = "tandem-platform-windows"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Win32 implementation of the Tandem platform traits."
+
+[dependencies]
+tandem-core = { workspace = true }
+tandem-proto = { workspace = true }
+tandem-platform = { workspace = true }
+windows-sys = { workspace = true, features = ["Win32_System_Com_Marshal"] }
+tokio = { workspace = true }
+parking_lot = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+

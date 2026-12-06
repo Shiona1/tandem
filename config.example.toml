@@ -1,0 +1,83 @@
+# Tandem configuration example.
+#
+# Copy to %APPDATA%\Tandem\config.toml and edit. Secrets are NOT stored here;
+# pairing tokens live under %APPDATA%\Tandem\identity.
+#
+# Start with: tandem serve            (primary)
+#             tandem pair --host <ip> (secondary, once)
+#             tandem connect          (secondary)
+
+config_version = 2
+device_name = "DESKTOP-EXAMPLE"
+role = "primary"
+
+[network]
+bind = "0.0.0.0"
+port = 24800
+connect_timeout_ms = 5000
+heartbeat_ms = 2000
+dead_after_ms = 6000
+
+[layout]
+# Where the secondary screen sits relative to the primary: left / right / top / bottom.
+side = "right"
+# Dwell time on the edge before switching (0 = immediate).
+switch_delay_ms = 0
+# How close to the edge counts as "touching" it.
+edge_margin_px = 1
+# Where the local cursor reappears after returning.
+warp_inset_px = 2
+# How close to the remote return edge triggers the handoff back.
+return_margin_px = 1
+
+[input]
+# M1 supports ScrollLock as the emergency release.
+hotkey = "ScrollLock"
+hide_local_cursor = true
+clip_cursor = true
+mouse_batch_ms = 4
+
+[clipboard]
+enabled = true
+text = true
+images = false
+# Copying files in Explorer transfers them and puts them on the peer's clipboard.
+files = true
+max_bytes = 524288
+
+[files]
+enabled = true
+auto_accept = true
+max_files = 64
+max_total_bytes = 2147483648
+# download_dir = "D:\\Tandem"
+
+[security]
+allow_pairing = true
+pair_code_ttl_secs = 300
+max_pair_attempts = 5
+# How long a "PC X wants to connect" request waits for a human.
+pair_request_ttl_secs = 60
+
+[discovery]
+# Answer probes and announce this PC on the local network.
+enabled = true
+port = 24801
+announce_interval_secs = 10
+broadcast = true
+
+[control]
+port = 24802
+
+[logging]
+level = "info"
+file = true
+
+[ui]
+# Window theme; the app writes this when you change it in Settings.
+theme = "light"
+
+[client]
+# Used by the secondary before pairing / when credentials are absent.
+host = "192.168.1.10"
+port = 24800

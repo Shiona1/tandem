@@ -1,0 +1,16 @@
+[package]
+name = "tandem-platform"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Platform abstraction and deterministic mock for Tandem."
+
+[dependencies]
+tandem-core = { workspace = true }
+tandem-proto = { workspace = true }
+tokio = { workspace = true }
+parking_lot = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+

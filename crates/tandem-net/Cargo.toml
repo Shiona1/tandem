@@ -1,0 +1,36 @@
+[package]
+name = "tandem-net"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "TLS transport, pairing and sessions for Tandem."
+
+[dependencies]
+tandem-core = { workspace = true }
+tandem-proto = { workspace = true }
+tokio = { workspace = true }
+tokio-rustls = { workspace = true }
+# `SockRef` sets TCP keepalive on the socket under a `tokio::net::TcpStream`,
+# including one already wrapped in a TLS stream.
+socket2 = { workspace = true }
+rustls = { workspace = true }
+rustls-pemfile = { workspace = true }
+rcgen = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+rand = { workspace = true }
+time = "0.3"
+parking_lot = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"
+# Identity tests assert that first-use generation logs its fingerprint.
+tracing-subscriber = { workspace = true }
+# Tests build a deliberately TLS 1.2-only client to prove the TLS 1.3 gate
+# refuses it; the library itself always restricts both configs to TLS 1.3.
+rustls = { workspace = true, features = ["tls12"] }
+tokio = { workspace = true, features = ["full"] }

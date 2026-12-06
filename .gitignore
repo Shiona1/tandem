@@ -1,0 +1,62 @@
+# Build output
+/target/
+**/target/
+dist/
+out/
+build/
+bin/
+obj/
+*.pdb
+*.exe
+*.dll
+*.lib
+*.obj
+
+# Local runtime state (never commit identities, tokens or logs)
+data/
+*.log
+logs/
+identity/
+*.pem
+*.key
+clients.toml
+config.local.toml
+config.toml
+client.json
+clients.json
+device.json
+daemon.token
+control.port
+dashboard.url
+
+# Local AI tooling (not part of the public repository)
+.opencode/
+opencode.json
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.vs/
+.idea/
+*.swp
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Package manager
+node_modules/
+__pycache__/
+.venv/
+
+# Temporary
+.tmp/
+*.tmp
+*.bak

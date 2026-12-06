@@ -1,0 +1,15 @@
+[package]
+name = "tandem-proto"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Wire protocol and framing for Tandem."
+
+[dependencies]
+tandem-core = { workspace = true }
+serde = { workspace = true }
+serde_repr = "0.1"
+bincode = { workspace = true }
+bytes = { workspace = true }
+thiserror = { workspace = true }
